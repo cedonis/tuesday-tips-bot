@@ -89,7 +89,16 @@ def refresh_cache(full_backfill: bool) -> dict:
 
 
 def post_to_discord(webhook_url: str, title: str, url: str):
-    payload = {"content": f"**Tuesday Tip of the Week** \U0001f94f\n**{title}**\n{url}"}
+    payload = {
+       "content": (
+           "Tuesday Tip der Woche :flying_disc:\n\n"
+           "*In diesem Channel findet ihr die neusten Videos und Beiträge von einigen "
+           "Ultimate Coaches. Wenn ihr kein Interesse an den Benachrichtungen habt, "
+           "stellt diese über das Zahnrad-Icon oder den drei Punkten aus.  Dies ist "
+           "eine automatische Benachrichtigung.*\n\n"
+           f"**{title}**\n{url}"
+       )
+   }
     resp = requests.post(webhook_url, json=payload, timeout=20)
     resp.raise_for_status()
 
